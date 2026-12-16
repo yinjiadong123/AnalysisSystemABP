@@ -1,0 +1,23 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:oxy="clr-namespace:OxyPlot.Avalonia;assembly=OxyPlot.AvaloniaCore"
+             x:Class="AnalysisSystem.ColorGraph.Controls.RhiScanControl">
+  <Grid x:Name="PlotViewport" ClipToBounds="True" SizeChanged="OnPlotViewportSizeChanged" >
+    <oxy:PlotView x:Name="Plot" HorizontalAlignment="Stretch" VerticalAlignment="Top"  />
+    <Grid HorizontalAlignment="Right" MinWidth="42" Margin="0,0,2,0" ZIndex="2">
+      <Button x:Name="ColorMaximumButton" HorizontalAlignment="Right" VerticalAlignment="Top" MinWidth="32" MinHeight="22" Padding="4,1" FontSize="10" Background="White" Foreground="Black" BorderBrush="#808080" BorderThickness="1" Click="OnColorMaximumClick" ToolTip.Tip="单击修改色标上限" />
+      <Button x:Name="ColorMinimumButton" HorizontalAlignment="Right" VerticalAlignment="Bottom" MinWidth="32" MinHeight="22" Padding="4,1" FontSize="10" Background="White" Foreground="Black" BorderBrush="#808080" BorderThickness="1" Click="OnColorMinimumClick" ToolTip.Tip="单击修改色标下限" />
+    </Grid>
+    <Border x:Name="ColorLimitEditor" IsVisible="False" Background="White" BorderBrush="Gray" BorderThickness="1" Padding="8" HorizontalAlignment="Center" VerticalAlignment="Center" ZIndex="10">
+      <StackPanel Spacing="6">
+        <TextBlock x:Name="ColorLimitPrompt" />
+        <TextBox x:Name="ColorLimitInput" Width="140" KeyDown="OnColorLimitKeyDown" />
+        <TextBlock x:Name="ColorLimitError" Foreground="Red" FontSize="11" />
+        <StackPanel Orientation="Horizontal" Spacing="6">
+          <Button x:Name="ColorLimitConfirm" Content="确定" Click="OnColorLimitConfirm" />
+          <Button Content="取消" Click="OnColorLimitCancel" />
+        </StackPanel>
+      </StackPanel>
+    </Border>
+  </Grid>
+</UserControl>

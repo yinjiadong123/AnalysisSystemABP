@@ -1,0 +1,186 @@
+# Build results
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+
+# .NET Core
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# User-specific files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Visual Studio
+.vs/
+*.rsuser
+*.suo
+*.user
+*.vcxproj
+*.vcxproj.filters
+*.vcxproj.user
+
+# JetBrains Rider
+.idea/
+*.sln.iml
+
+# NuGet
+*.nupkg
+*.snupkg
+packages/
+*.nuget.props
+*.nuget.targets
+
+# Test Results
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+TestResult.xml
+coverage*.json
+coverage*.xml
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Large binary files
+*.rar
+*.zip
+*.7z
+*.tar
+*.gz
+
+# Temporary files
+*.tmp
+*.temp
+*.log
+
+# Backup files
+*.bak
+*.backup
+*.old
+
+# Database
+*.mdf
+*.ldf
+
+# Virtual Studio
+*.pdb
+*.cache
+*.ilk
+
+# NuGet Packages
+packages/repositories.config
+*.nuget.props
+*.nuget.targets
+
+# C/C++ build artifacts
+*.o
+*.lo
+*.la
+*.al
+.libs
+*.so
+*.so.[0-9]*
+*.a
+*.pyc
+*.pyo
+*.rej
+*~
+#*#
+.#*
+.*.swp
+.DS_Store
+
+# Directories
+*/bin/*
+*/obj/*
+*/Release/*
+*/Debug/*
+[tT]emp
+[tT]empPE
+
+# IDE files
+Ankh.Load
+thumbs.db
+*.resharper
+*.vspscc
+*.vssscc
+*.scc
+*/_ReSharper*
+*/_ReSharper.*
+bin
+obj
+*.resharperoptions
+*.db
+*.bak
+*_ReSharper*
+*.snk
+logs
+output
+TestResults
+*.aux
+*.bbl
+*.blg
+*.bst
+*.dvi
+*.idx
+*.lof
+*.log
+*.pdf
+*.toc
+*.asv
+*.class
+*.lot
+*.nupkg
+
+# ReSharper
+*.[Rr]e[Ss]harper
+*.Cache
+
+# Visual Studio files
+*.suo
+*.user
+*.sln.docstates
+
+# Logs
+*.log
+logs/
+
+# Backup files
+*.bak
+*.backup
+*.old
+
+#编译生成的中间文件
+*.obj
+*.bin
+*.exe
+*.LOG
+*.user
+*.pdb
+
+# NuGet
+*.nupkg
+packages/
+
+# ankh files
+*.ankh
+
+# Local deployment settings and separately distributed binaries
+appsettings.custom.json
+.env
+.env.*
+*.dll
+*.pem
+*.pfx

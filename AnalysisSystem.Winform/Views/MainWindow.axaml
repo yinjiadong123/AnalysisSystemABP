@@ -1,0 +1,261 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:AnalysisSystem.Winform.ViewModels"
+        xmlns:views="using:AnalysisSystem.Winform.Views"
+        xmlns:cg="clr-namespace:AnalysisSystem.ColorGraph.Controls;assembly=AnalysisSystem.ColorGraph"
+        x:Class="AnalysisSystem.Winform.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="测风雷达数据分析软件"
+        Width="1440" Height="900"
+        MinWidth="1100" MinHeight="700"
+        Background="{DynamicResource SystemControlBackgroundChromeLowBrush}">
+
+  <DockPanel>
+
+    <!-- ===== 顶部工具栏 ===== -->
+    <Border DockPanel.Dock="Top" Padding="8,6"
+            Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
+            BorderThickness="0,0,0,1"
+            BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}">
+      <StackPanel Orientation="Horizontal" Spacing="10">
+
+        <!-- 连接 / 设置 -->
+        <StackPanel Orientation="Horizontal" Spacing="6">
+          <Button Content="连接" Command="{Binding ConnectCommand}" />
+          <Button Content="设置" Command="{Binding SettingsCommand}" />
+        </StackPanel>
+
+        <Border Width="1" Margin="6,0" Background="{DynamicResource SystemControlForegroundBaseLowBrush}" />
+
+        <!-- 实时监测 / 刷新一次 -->
+        <StackPanel Orientation="Horizontal" Spacing="6">
+          <CheckBox Content="实时监测" IsChecked="{Binding IsRealtime}" />
+          <TextBlock Text="{Binding RefreshCount}" VerticalAlignment="Center" Margin="0,0,6,0" />
+          <Button Content="刷新一次" Command="{Binding RefreshOnceCommand}" />
+        </StackPanel>
+
+        <Border Width="1" Margin="6,0" Background="{DynamicResource SystemControlForegroundBaseLowBrush}" />
+
+        <!-- 单画面 / 双面面 -->
+        <StackPanel Orientation="Horizontal" Spacing="6">
+          <CheckBox Content="单画面" IsChecked="{Binding IsSingleView}" />
+          <CheckBox Content="双面面" IsChecked="{Binding IsDualView}" />
+        </StackPanel>
+
+        <Border Width="1" Margin="6,0" Background="{DynamicResource SystemControlForegroundBaseLowBrush}" />
+
+        <!-- 文件操作 -->
+        <StackPanel Orientation="Horizontal" Spacing="6">
+          <Button Content="打开文件" Command="{Binding OpenFileCommand}" />
+          <Button Content="保存数据" Command="{Binding SaveDataCommand}" />
+          <Button Content="批量导出" Command="{Binding BatchExportCommand}" />
+        </StackPanel>
+
+        <Border Width="1" Margin="6,0" Background="{DynamicResource SystemControlForegroundBaseLowBrush}" />
+
+        <!-- 显示距离 -->
+        <StackPanel Orientation="Horizontal" Spacing="4">
+          <TextBlock Text="显示距离" VerticalAlignment="Center" />
+          <TextBox Width="48" Text="{Binding DisplayDistanceMin}" />
+          <TextBlock Text="-" VerticalAlignment="Center" />
+          <TextBox Width="60" Text="{Binding DisplayDistanceMax}" />
+        </StackPanel>
+
+        <Border Width="1" Margin="6,0" Background="{DynamicResource SystemControlForegroundBaseLowBrush}" />
+
+        <!-- 是否积分 -->
+        <CheckBox Content="是否积分" IsChecked="{Binding IntegralEnabled}" />
+        <TextBox Width="72" Text="{Binding IntegralInterval}" IsEnabled="{Binding IntegralEnabled}" />
+
+      </StackPanel>
+    </Border>
+
+    <!-- ===== 第二行工具栏 ===== -->
+    <Border DockPanel.Dock="Top" Padding="8,4"
+            Background="{DynamicResource SystemControlBackgroundChromeMediumBrush}"
+            BorderThickness="0,0,0,1"
+            BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}">
+      <StackPanel Orientation="Horizontal" Spacing="14">
+
+        <!-- 监测模式 -->
+        <StackPanel Orientation="Horizontal" Spacing="4">
+          <TextBlock Text="监测模式" VerticalAlignment="Center" />
+          <ComboBox Width="90" ItemsSource="{Binding MonitorModes}" SelectedItem="{Binding MonitorMode}" />
+        </StackPanel>
+
+        <!-- 数据呈现 -->
+        <StackPanel Orientation="Horizontal" Spacing="4">
+          <TextBlock Text="数据呈现" VerticalAlignment="Center" />
+          <ComboBox Width="160" ItemsSource="{Binding OverlayModes}" SelectedItem="{Binding DataPresentation}" />
+        </StackPanel>
+
+        <!-- 数据来源 -->
+        <StackPanel Orientation="Horizontal" Spacing="4">
+          <TextBlock Text="数据来源" VerticalAlignment="Center" />
+          <TextBox Width="180" Text="{Binding DataSource}" />
+        </StackPanel>
+
+        <Border Width="1" Margin="4,0" Background="{DynamicResource SystemControlForegroundBaseLowBrush}" />
+
+        <Button Content="文件&amp;数据" />
+        <Button Content="绘图参数" />
+
+        <Border Width="1" Margin="4,0" Background="{DynamicResource SystemControlForegroundBaseLowBrush}" />
+
+        <CheckBox Content="叠加风羽图" IsChecked="{Binding OverlayWindBarbs}" />
+
+        <Border Width="1" Margin="4,0" Background="{DynamicResource SystemControlForegroundBaseLowBrush}" />
+
+        <!-- 真实雷达数据 -->
+        <StackPanel Orientation="Horizontal" Spacing="4">
+          <TextBlock Text="径向数据" VerticalAlignment="Center" />
+          <ComboBox Width="90" ItemsSource="{Binding RadialDataTypes}" SelectedItem="{Binding RadialDataType}" />
+          <Button Content="加载真实数据" Command="{Binding LoadRealDataCommand}" />
+          <TextBlock Text="{Binding DataLoadStatus}" VerticalAlignment="Center" Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}" />
+        </StackPanel>
+
+      </StackPanel>
+    </Border>
+
+    <!-- ===== 主区域（三列） ===== -->
+    <Grid DockPanel.Dock="Top">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="Auto" />
+      </Grid.ColumnDefinitions>
+
+      <!-- 左列：数据类型 -->
+      <Border Grid.Column="0" Width="110" Padding="4"
+              Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
+              BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}"
+              BorderThickness="0,0,1,0">
+        <StackPanel Spacing="4">
+          <TextBlock Text="数据类型" FontWeight="SemiBold" FontSize="12" Margin="4,2" />
+          <CheckBox Content="风场数据" IsChecked="{Binding SelectedDataType}" />
+          <CheckBox Content="数据产品" IsChecked="{Binding SelectedDataType2}" />
+          <CheckBox Content="谱宽" IsChecked="{Binding SelectedDataType3}" />
+        </StackPanel>
+      </Border>
+
+      <!-- 中列 + 右列 -->
+      <Grid Grid.Column="1">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="110" />
+        </Grid.ColumnDefinitions>
+
+        <!-- 主绘图区：垂直伪彩图（X=时间，Y=高度） -->
+        <cg:TimeHeightHeatMapControl Grid.Column="0" Margin="6,6,2,6"
+                                     Data="{Binding TimeHeightData}"
+                                     Times="{Binding TimeHeightTimes}"
+                                     Heights="{Binding TimeHeightHeights}"
+                                     ValueMin="{Binding TimeHeightValueMin}"
+                                     ValueMax="{Binding TimeHeightValueMax}"
+                                     PaletteName="Jet"
+                                     ColorAxisTitle="距离"
+                                     Unit="m/s"
+                                     WindSpeedData="{Binding TimeHeightData}"
+                                     WindDirectionData="{Binding TimeHeightDirectionData}"
+                                     ShowWindBarbs="{Binding ShowWindBarbs}"
+                                     BarbHeightSkip="2" />
+
+        <!-- 颜色图例 + 风羽色标 + 次图 -->
+        <Grid Grid.Column="1" Margin="2,6,6,6">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="*" />
+          </Grid.RowDefinitions>
+
+          <!-- 上排色标：伪彩色标 → 风速连续色标（风羽色标已移入伪彩控件内部，位于廓线图左侧） -->
+          <Grid Grid.Row="0" Margin="4">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <cg:VerticalColorBarControl Grid.Column="0"
+                                        PaletteName="Jet"
+                                        Minimum="0" Maximum="30"
+                                        Title="m/s" />
+
+            <!-- 风速连续色标（水平风速产品色标） -->
+            <cg:VerticalColorBarControl Grid.Column="1"
+                                        PaletteName="Jet"
+                                        Minimum="0" Maximum="30"
+                                        Title="m/s" />
+          </Grid>
+
+          <!-- 次绘图区 -->
+          <Border Grid.Row="1" BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}" BorderThickness="1" Margin="0,6,0,0">
+            <DockPanel Background="#FF1E1E1E">
+              <TextBlock DockPanel.Dock="Top" Margin="4,2" FontSize="10" Foreground="LightGray"
+                         Text="{Binding ChartTopRightTime}" HorizontalAlignment="Center" />
+              <Border Margin="18,22,14,18" Background="#FF444444" />
+            </DockPanel>
+          </Border>
+        </Grid>
+
+      </Grid>
+    </Grid>
+
+    <!-- ===== 底部大绘图区：左右对半分（左 PPI 扫描图 / 右 水平风场矩阵图） ===== -->
+    <Border DockPanel.Dock="Bottom" Height="280" Padding="4" Margin="0,4,0,0">
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- 左侧：PPI 极坐标扫描图 -->
+        <Border Grid.Column="0" Margin="0,0,2,0" BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}" BorderThickness="0,0,1,0">
+          <DockPanel>
+            <TextBlock DockPanel.Dock="Bottom" HorizontalAlignment="Center"
+                       Text="{Binding ChartBottomTime}" FontSize="10"
+                       Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}" />
+            <cg:PpiScanControl Data="{Binding PpiData}"
+                               RangeMax="{Binding PpiRangeMax}"
+                               ValueMin="{Binding PpiValueMin}"
+                               ValueMax="{Binding PpiValueMax}"
+                               WindSpeedData="{Binding WindSpeedData}"
+                               WindDirectionData="{Binding WindDirectionData}"
+                               ShowWindBarbs="{Binding OverlayWindBarbs}"
+                               PaletteName="Jet" />
+          </DockPanel>
+        </Border>
+
+        <!-- 右侧：水平风速 / 风向 矩阵图 -->
+        <Border Grid.Column="1" Margin="2,0,0,0" BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}" BorderThickness="1,0,0,0">
+          <DockPanel>
+            <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Center" Spacing="10" Margin="0,2,0,0">
+              <CheckBox Content="显示矢量图" IsChecked="{Binding ShowGridDirectionArrows}" FontSize="10" />
+              <TextBlock Text="水平风速 / 水平风向" FontSize="10" Foreground="{DynamicResource SystemControlForegroundBaseMediumBrush}" />
+            </StackPanel>
+            <cg:WindScanGridControl SpeedData="{Binding WindSpeedData}"
+                                    DirectionData="{Binding WindDirectionData}"
+                                    ShowDirectionArrows="{Binding ShowGridDirectionArrows}"
+                                    CellSize="{Binding WindGridCellSize}"
+                                    CellHeight="{Binding WindGridCellHeight}"
+                                    PaletteName="Jet"
+                                    XAxisTitle="X/m"
+                                    YAxisTitle="Y/m" />
+          </DockPanel>
+        </Border>
+      </Grid>
+    </Border>
+
+    <!-- ===== 状态栏 ===== -->
+    <Border DockPanel.Dock="Bottom" Padding="10,4" Height="28"
+            Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}"
+            BorderThickness="0,1,0,0"
+            BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}">
+      <StackPanel Orientation="Horizontal" Spacing="16">
+        <TextBlock Text="{Binding SoftwareVersion, StringFormat='软件版本号：{0}'}" FontSize="11" />
+        <TextBlock Text="{Binding CurrentMode, StringFormat='当前模式：{0}'}" FontSize="11" />
+        <TextBlock Text="{Binding IsConnected, StringFormat='连接状态：{0}'}" FontSize="11" />
+      </StackPanel>
+    </Border>
+
+  </DockPanel>
+
+</Window>

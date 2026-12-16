@@ -1,0 +1,7 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="AnalysisSystem.Winform.Views.WindFieldCanvasControl">
+  <Border Background="#FF1E1E1E" BorderBrush="#FF444444" BorderThickness="1">
+    <Canvas x:Name="RootCanvas" />
+  </Border>
+</UserControl>

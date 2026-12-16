@@ -1,0 +1,13 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="AnalysisSystem.Winform.App"
+             RequestedThemeVariant="Default">
+
+  <Application.Styles>
+    <FluentTheme />
+    <StyleInclude Source="avares://AnalysisSystem.Controls/Themes/ToolbarStyles.axaml" />
+    <!-- OxyPlot 的 PlotBase 是 TemplatedControl，必须加载它自带主题，否则 PlotView 没有任何模板、永远不渲染 -->
+    <StyleInclude Source="avares://OxyPlot.AvaloniaCore/Themes/Default.axaml" />
+  </Application.Styles>
+
+</Application>

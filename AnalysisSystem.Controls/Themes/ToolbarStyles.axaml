@@ -1,0 +1,33 @@
+<Styles xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Style Selector="Button.toolbar-icon-button">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Padding" Value="6,4" />
+    <Setter Property="MinHeight" Value="28" />
+    <Setter Property="CornerRadius" Value="0" />
+  </Style>
+  <Style Selector="RadioButton.toolbar-mode">
+    <Setter Property="Foreground" Value="#222222" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Padding" Value="8,4" />
+    <Setter Property="MinHeight" Value="28" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}">
+          <ContentPresenter Content="{TemplateBinding Content}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="RadioButton.toolbar-mode:checked">
+    <Setter Property="Background" Value="#437EEA" />
+    <Setter Property="Foreground" Value="White" />
+  </Style>
+  <Style Selector="RadioButton.toolbar-mode:pointerover:not(:checked)">
+    <Setter Property="Background" Value="#E3E9F4" />
+  </Style>
+  <Style Selector="RadioButton.toolbar-mode:focus-visible">
+    <Setter Property="BorderBrush" Value="#185CC5" />
+    <Setter Property="BorderThickness" Value="1" />
+  </Style>
+</Styles>

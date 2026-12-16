@@ -1,0 +1,233 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:AnalysisSystem.Winform.ViewModels"
+        xmlns:dto="using:AnalysisSystem.Application.Contracts.Dtos"
+        xmlns:cg="clr-namespace:AnalysisSystem.ColorGraph.Controls;assembly=AnalysisSystem.ColorGraph"
+        xmlns:ui="clr-namespace:AnalysisSystem.Controls;assembly=AnalysisSystem.Controls"
+        xmlns:oxy="clr-namespace:OxyPlot.Avalonia;assembly=OxyPlot.AvaloniaCore"
+        x:Class="AnalysisSystem.Winform.Views.AnalysisMainWindow"
+        x:DataType="vm:AnalysisMainViewModel"
+        Title="测风激光雷达分析软件" Width="1400" Height="960" MinWidth="1000" MinHeight="700"
+        Background="White">
+  <Window.Styles>
+    <Style Selector="Border.toolbar-group">
+      <Setter Property="BorderBrush" Value="#D5D5D5" />
+      <Setter Property="BorderThickness" Value="0,0,1,0" />
+      <Setter Property="Padding" Value="10,5" />
+    </Style>
+    <Style Selector="TextBlock.group-caption">
+      <Setter Property="Foreground" Value="#777777" />
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="HorizontalAlignment" Value="Center" />
+    </Style>
+  </Window.Styles>
+  <Grid RowDefinitions="Auto,Auto,*,Auto">
+    <Menu Grid.Row="0" Background="#F5F5F5">
+      <MenuItem Header="文件">
+        <MenuItem Header="打开文件" IsEnabled="{Binding IsHistory}" Click="OnOpenFiles" />
+        <MenuItem Header="保存数据" Click="OnSaveData" />
+        <MenuItem Header="保存图片" IsEnabled="False" />
+      </MenuItem>
+      <MenuItem Header="设置" Click="OnSettings" />
+    </Menu>
+    <Border Grid.Row="1" BorderBrush="#D5D5D5" BorderThickness="0,1,0,1" Background="#F5F5F5">
+      <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+        <StackPanel Orientation="Horizontal">
+          <Border Classes="toolbar-group" Width="255">
+            <Grid RowDefinitions="32,32,22" ColumnDefinitions="100,70,*">
+              <ui:ToolbarIconRadioButton x:Name="RealtimeModeButton" Grid.Row="0" Text="实时监测" IconData="M8,1 A7,7 0 1 1 7.99,1 M4,10 L7,4 L10,10 M5,8 L9,8" GroupName="MonitorMode" IsChecked="{Binding IsRealtime, Mode=TwoWay}" VerticalAlignment="Center" />
+              <TextBox x:Name="RefreshCountdown" Grid.Row="0" Grid.Column="1" Text="{Binding RefreshSecondsRemaining}" IsReadOnly="True" ToolTip.Tip="实时模式自动刷新倒计时（秒）" />
+              <Button x:Name="RefreshButton" Grid.Row="0" Grid.Column="2" Content="刷新一次" Command="{Binding RefreshCommand}" IsEnabled="{Binding IsRealtime}" Padding="5,2" />
+              <ui:ToolbarIconRadioButton x:Name="HistoryModeButton" Grid.Row="1" Text="历史查询" IconData="M8,1 A7,7 0 1 1 7.99,1 M8,3 L8,8 L11,10" GroupName="MonitorMode" IsChecked="{Binding IsHistory, Mode=TwoWay}" VerticalAlignment="Center" />
+              <TextBlock Grid.Row="2" Grid.ColumnSpan="3" Classes="group-caption" Text="监测模式" />
+            </Grid>
+          </Border>
+          <Border Classes="toolbar-group" Width="125">
+            <Grid RowDefinitions="32,32,22">
+              <ui:ToolbarIconRadioButton x:Name="SingleViewButton" Text="单画面" IconData="F0 M1,2 L15,2 L15,13 L1,13 Z M2.5,3.5 L13.5,3.5 L13.5,11.5 L2.5,11.5 Z" GroupName="ViewMode" IsChecked="{Binding IsSingleView, Mode=TwoWay}" VerticalAlignment="Center" />
+              <ui:ToolbarIconRadioButton x:Name="DualViewButton" Grid.Row="1" Text="双画面" IconData="F0 M1,2 L15,2 L15,13 L1,13 Z M2.5,3.5 L13.5,3.5 L13.5,6.5 L2.5,6.5 Z M2.5,8.5 L13.5,8.5 L13.5,11.5 L2.5,11.5 Z" GroupName="ViewMode" IsChecked="{Binding IsDualView, Mode=TwoWay}" VerticalAlignment="Center" />
+              <TextBlock Grid.Row="2" Classes="group-caption" Text="视图呈现" />
+            </Grid>
+          </Border>
+          <Border Classes="toolbar-group" Width="360">
+            <Grid RowDefinitions="32,32,22" ColumnDefinitions="*,*,*">
+              <ui:ToolbarIconButton x:Name="OpenFileButton" Text="打开文件" IconData="M1,4 L6,4 L8,6 L15,6 L13,13 L1,13 Z M1,4 L1,2 L6,2 L8,4" IsEnabled="{Binding IsHistory}" Click="OnOpenFiles" />
+              <ui:ToolbarIconButton Grid.Column="1" Text="保存数据" IconData="M2,1 L12,1 L15,4 L15,15 L1,15 L1,1 Z M4,1 L4,6 L11,6 L11,1 M4,15 L4,9 L12,9 L12,15" Click="OnSaveData" />
+              <ui:ToolbarIconButton x:Name="BatchExportButton" Grid.Column="2" Text="批量导出" IconData="M1,2 L15,2 L15,14 L1,14 Z M2,12 L6,8 L9,11 L11,9 L14,12 M10,4 A1,1 0 1 1 9.99,4" IsEnabled="{Binding IsHistory}" Click="OnBatchExport" />
+              <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
+                <PathIcon Width="14" Height="14" Data="F0 M1,3 L11,3 L11,1 L15,4 L11,7 L11,5 L1,5 Z M15,11 L5,11 L5,9 L1,12 L5,15 L5,13 L15,13 Z" />
+                <TextBlock Text="数据来源" VerticalAlignment="Center" />
+              </StackPanel>
+              <ui:PathSelector x:Name="DataSourcePath" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Path="{Binding DataSource}" IsReadOnly="True" IsBrowseEnabled="False" ToolTip.Tip="数据来源由服务端配置；此处仅显示。" />
+              <TextBlock Grid.Row="2" Grid.ColumnSpan="3" Classes="group-caption" Text="文件 &amp; 数据" />
+            </Grid>
+          </Border>
+          <Border Classes="toolbar-group" Width="215">
+            <Grid RowDefinitions="32,32,22" ColumnDefinitions="Auto,*,Auto,*">
+              <TextBlock Text="显示距离" VerticalAlignment="Center" />
+              <TextBox x:Name="DistanceMinTextBox" Grid.Column="1" Text="{Binding DisplayDistanceMin, Mode=TwoWay}" />
+              <TextBlock Grid.Column="2" Text=" - " VerticalAlignment="Center" />
+              <TextBox x:Name="DistanceMaxTextBox" Grid.Column="3" Text="{Binding DisplayDistanceMax, Mode=TwoWay}" />
+              <CheckBox x:Name="IntegralCheckBox" Grid.Row="1" Grid.ColumnSpan="2" Content="是否积分"
+                        IsChecked="{Binding IsIntegral, Mode=TwoWay}" />
+              <ComboBox x:Name="IntegralIntervalComboBox" Grid.Row="1" Grid.Column="2" Grid.ColumnSpan="2"
+                        ItemsSource="{Binding IntegrationIntervals}" SelectedItem="{Binding SelectedIntegrationInterval, Mode=TwoWay}"
+                        IsEnabled="{Binding IsIntegral}" />
+              <TextBlock Grid.Row="2" Grid.ColumnSpan="4" Classes="group-caption" Text="绘图参数" />
+            </Grid>
+          </Border>
+        </StackPanel>
+      </ScrollViewer>
+    </Border>
+    <Grid Grid.Row="2" ColumnDefinitions="Auto,*">
+      <Border x:Name="HistoryPanel" Grid.Column="0" Width="250" Margin="5" Padding="8" BorderBrush="#D5D5D5" BorderThickness="1" IsVisible="{Binding IsHistory}">
+        <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,*" RowSpacing="6">
+          <TextBlock Text="时间" />
+          <TextBox Grid.Row="1" Text="{Binding HistoryStartText, Mode=TwoWay}" Watermark="开始：yyyy-MM-dd HH:mm" />
+          <TextBox Grid.Row="2" Text="{Binding HistoryEndText, Mode=TwoWay}" Watermark="结束：yyyy-MM-dd HH:mm" />
+          <TextBlock Grid.Row="3" Text="探测模式" />
+          <ComboBox Grid.Row="4" ItemsSource="{Binding ScanModes}" SelectedItem="{Binding SelectedMode, Mode=TwoWay}" HorizontalAlignment="Stretch" />
+          <Button Grid.Row="5" Content="查询" Command="{Binding QueryHistoryCommand}" HorizontalAlignment="Stretch" />
+          <TextBlock Grid.Row="6" Text="选择任务查看" Foreground="#777777" />
+          <ListBox Grid.Row="7" ItemsSource="{Binding HistoryTasks}" SelectionChanged="OnHistoryTaskSelected">
+            <ListBox.ItemTemplate>
+              <DataTemplate x:DataType="dto:DetectionTaskDtoBase">
+                <StackPanel Margin="3">
+                  <TextBlock Text="{Binding StartTime, StringFormat='{}{0:yyyy-MM-dd HH:mm:ss}'}" />
+                  <TextBlock Text="{Binding ProcessId}" FontSize="11" Foreground="#777777" />
+                </StackPanel>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+        </Grid>
+      </Border>
+      <Grid Grid.Column="1" RowDefinitions="Auto,*,*" Margin="5">
+        <StackPanel Orientation="Horizontal" Spacing="8" Margin="4,2,4,2">
+          <TextBlock Text="数据类型" VerticalAlignment="Center" />
+          <ComboBox x:Name="DataCategorySelector" ItemsSource="{Binding DataCategories}" SelectedItem="{Binding SelectedDataCategory, Mode=TwoWay}" Width="100" />
+          <CheckBox x:Name="ProductVisibilityCheckBox" IsChecked="{Binding IsProductVisible, Mode=TwoWay}" VerticalAlignment="Center" />
+          <TextBlock Text="数据产品" VerticalAlignment="Center" />
+          <ComboBox x:Name="ProductSelector" ItemsSource="{Binding ProductTypes}" SelectedItem="{Binding SelectedProduct, Mode=TwoWay}"
+                    IsEnabled="{Binding IsProductVisible}" Width="160" />
+          <CheckBox x:Name="WindBarbCheckBox" Content="叠加风羽图" IsChecked="{Binding ShowWindBarbs, Mode=TwoWay}" IsEnabled="{Binding CanShowWindBarbs}" VerticalAlignment="Center" />
+        </StackPanel>
+        <Grid x:Name="PrimaryChart" Grid.Row="1" Grid.RowSpan="{Binding PrimaryChartRowSpan}" ColumnDefinitions="*,Auto">
+          <Grid>
+          <cg:TimeHeightHeatMapControl x:Name="DbsGraph" IsVisible="{Binding IsDbs}" ShowHeatMap="{Binding IsProductVisible}"
+                                      Data="{Binding TimeHeightData}" Times="{Binding TimeHeightTimes}"
+                                      Heights="{Binding TimeHeightHeights}" HeightMin="{Binding DisplayDistanceMin}" HeightMax="{Binding DisplayDistanceMax}"
+                                      ValueMin="{Binding TimeHeightValueMin}" ValueMax="{Binding TimeHeightValueMax}"
+                                      PaletteName="{Binding TimeHeightPaletteName}"
+                                      CanEditColorLimits="{Binding CanEditTimeHeightColorLimits}"
+                                      SelectedProfileHeight="{Binding HorizontalProfileHeight, Mode=TwoWay}"
+                                      ShowHorizontalProfile="{Binding ShowDbsHorizontalProfile}"
+                                      WindSpeedData="{Binding TimeHeightWindSpeedData}" WindDirectionData="{Binding TimeHeightDirectionData}"
+                                      ShowWindBarbs="{Binding ShowWindBarbs}" ColorAxisTitle="" Unit="{Binding TimeHeightUnit}" />
+          <cg:PpiScanControl x:Name="PpiGraph" ShowWindBarbs="{Binding ShowWindBarbs}" ShowProductData="{Binding IsProductVisible}" ScanInfo="{Binding PpiScanInfo}" IsVisible="{Binding ShowPpiGraph}" Data="{Binding PpiData}"
+							DataRangeStart="{Binding PpiRangeStart}" DataRangeEnd="{Binding PpiRangeMax}"
+							WindSpeedData="{Binding PpiWindSpeedData}" WindDirectionData="{Binding PpiWindDirectionData}"
+                             WindGridCellSize="{Binding PpiWindGridCellSize}" WindGridCellHeight="{Binding PpiWindGridCellHeight}"
+                             RangeMin="{Binding DisplayDistanceMin}" RangeMax="{Binding DisplayDistanceMax}"
+                             ValueMin="{Binding PpiValueMin, Mode=TwoWay}" ValueMax="{Binding PpiValueMax, Mode=TwoWay}" />
+          <cg:WindScanGridControl x:Name="PpiWindGrid" IsVisible="{Binding ShowPpiWindGrid}"
+                                  SpeedData="{Binding PpiWindDisplayData}"
+                                  DirectionData="{Binding PpiWindDirectionData}"
+                                  CellSize="{Binding PpiWindGridCellSize}"
+                                  CellHeight="{Binding PpiWindGridCellHeight}"
+                                  ValueMin="{Binding PpiValueMin}" ValueMax="{Binding PpiValueMax}"
+                                  ShowDirectionArrows="False" PaletteName="Jet"
+                                  XAxisTitle="X/m" YAxisTitle="Y/m" />
+          <cg:RhiScanControl x:Name="RhiGraph" IsVisible="{Binding ShowRhiProduct}" Data="{Binding RhiData}"
+                             DataRangeStart="{Binding RhiDataRangeStart}" DataRangeEnd="{Binding RhiDataRangeEnd}"
+                             AngleStep="{Binding RhiAngleStep}"
+                             RangeMin="{Binding DisplayDistanceMin}" RangeMax="{Binding DisplayDistanceMax}"
+                             ValueMin="{Binding RhiValueMin, Mode=TwoWay}" ValueMax="{Binding RhiValueMax, Mode=TwoWay}" />
+          </Grid>
+          <Border x:Name="WindShearPanel" Grid.Column="1" Width="270" Padding="8" Background="#F5F5F5" IsVisible="{Binding ShowWindShearPanel}">
+            <Grid RowDefinitions="Auto,Auto,Auto,*" RowSpacing="8">
+              <TextBlock Text="风切变等级" />
+              <StackPanel Grid.Row="1" Spacing="3">
+                <CheckBox x:Name="WindShearMildCheckBox" Content="1  轻度" Foreground="#75A600" IsChecked="{Binding WindShearMild, Mode=TwoWay}" />
+                <CheckBox Content="2  中度" Foreground="#00A9A4" IsChecked="{Binding WindShearModerate, Mode=TwoWay}" />
+                <CheckBox Content="3  强烈" Foreground="#E56622" IsChecked="{Binding WindShearStrong, Mode=TwoWay}" />
+                <CheckBox Content="4  严重" Foreground="#B83D42" IsChecked="{Binding WindShearSevere, Mode=TwoWay}" />
+              </StackPanel>
+              <StackPanel Grid.Row="2" Spacing="6">
+                <TextBlock Text="风切变告警" />
+                <Grid ColumnDefinitions="30,85,50,42,*"><TextBlock Text="序号" /><TextBlock Grid.Column="1" Text="标识" /><TextBlock Grid.Column="2" Text="高度" /><TextBlock Grid.Column="3" Text="等级" /><TextBlock Grid.Column="4" Text="强度" /></Grid>
+              </StackPanel>
+              <ListBox x:Name="WindShearAlarmList" Grid.Row="3" ItemsSource="{Binding WindShearAlarms}">
+                <ListBox.Styles>
+                  <Style Selector="ListBoxItem">
+                    <Setter Property="MinHeight" Value="0" />
+                    <Setter Property="Padding" Value="0,1" />
+                    <Setter Property="Margin" Value="0" />
+                    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                  </Style>
+                </ListBox.Styles>
+                <ListBox.ItemTemplate>
+                  <DataTemplate x:CompileBindings="False">
+                    <Grid Background="{Binding Color}" ColumnDefinitions="30,85,50,42,*">
+                      <TextBlock Text="{Binding Index}" /><TextBlock Grid.Column="1" Text="{Binding Time}" /><TextBlock Grid.Column="2" Text="{Binding Height}" /><TextBlock Grid.Column="3" Text="{Binding Level}" /><TextBlock Grid.Column="4" Text="{Binding Value}" />
+                    </Grid>
+                  </DataTemplate>
+                </ListBox.ItemTemplate>
+              </ListBox>
+            </Grid>
+          </Border>
+        </Grid>
+        <Border Grid.Row="2" IsVisible="{Binding ShowLowerChart}" BorderBrush="#E3E3E3" BorderThickness="0,1,0,0">
+          <Grid>
+            <oxy:PlotView x:Name="HorizontalProfilePlot" IsVisible="{Binding ShowDbsHorizontalProfile}"
+                          Model="{Binding HorizontalProfileModel}" />
+            <Grid x:Name="SecondDbsView" IsVisible="{Binding ShowSecondControls}" RowDefinitions="Auto,*">
+              <StackPanel Orientation="Horizontal" Spacing="8" Margin="4,2,4,2">
+                <TextBlock Text="数据类型" VerticalAlignment="Center" />
+                <ComboBox x:Name="SecondDataCategorySelector" ItemsSource="{Binding DataCategories}" SelectedItem="{Binding SecondSelectedDataCategory, Mode=TwoWay}" Width="100" />
+                <CheckBox x:Name="SecondProductVisibilityCheckBox" IsChecked="{Binding SecondIsProductVisible, Mode=TwoWay}" VerticalAlignment="Center" />
+                <TextBlock Text="数据产品" VerticalAlignment="Center" />
+                <ComboBox x:Name="SecondProductSelector" ItemsSource="{Binding SecondProductTypes}" SelectedItem="{Binding SecondSelectedProduct, Mode=TwoWay}" IsEnabled="{Binding SecondIsProductVisible}" Width="160" />
+                <CheckBox x:Name="SecondWindBarbCheckBox" Content="叠加风羽图" IsChecked="{Binding SecondShowWindBarbs, Mode=TwoWay}" IsEnabled="{Binding CanShowWindBarbs}" VerticalAlignment="Center" />
+              </StackPanel>
+              <Grid Grid.Row="1">
+                <cg:TimeHeightHeatMapControl x:Name="SecondDbsGraph" IsVisible="{Binding ShowSecondDbs}" ShowHeatMap="{Binding SecondIsProductVisible}"
+                                             Data="{Binding SecondTimeHeightData}" Times="{Binding SecondTimeHeightTimes}"
+                                             Heights="{Binding SecondTimeHeightHeights}" HeightMin="{Binding DisplayDistanceMin}" HeightMax="{Binding DisplayDistanceMax}"
+                                             ValueMin="{Binding SecondTimeHeightValueMin}" ValueMax="{Binding SecondTimeHeightValueMax}"
+                                             PaletteName="{Binding SecondTimeHeightPaletteName}" CanEditColorLimits="{Binding CanEditSecondTimeHeightColorLimits}"
+                                             WindSpeedData="{Binding SecondTimeHeightWindSpeedData}" WindDirectionData="{Binding SecondTimeHeightDirectionData}"
+                                             ShowWindBarbs="{Binding SecondShowWindBarbs}" ColorAxisTitle="" Unit="{Binding SecondTimeHeightUnit}" />
+                <cg:RhiScanControl x:Name="SecondRhiGraph" IsVisible="{Binding ShowSecondRhiProduct}" Data="{Binding SecondRhiData}"
+                                   DataRangeStart="{Binding SecondRhiDataRangeStart}" DataRangeEnd="{Binding SecondRhiDataRangeEnd}"
+                                   AngleStep="{Binding SecondRhiAngleStep}"
+                                   RangeMin="{Binding DisplayDistanceMin}" RangeMax="{Binding DisplayDistanceMax}"
+                                   ValueMin="{Binding SecondRhiValueMin, Mode=TwoWay}" ValueMax="{Binding SecondRhiValueMax, Mode=TwoWay}" />
+                <cg:PpiScanControl x:Name="SecondPpiGraph" IsVisible="{Binding ShowSecondPpiGraph}" ShowProductData="{Binding SecondIsProductVisible}" ScanInfo="{Binding SecondPpiScanInfo}" Data="{Binding SecondPpiData}"
+                                   DataRangeStart="{Binding SecondPpiRangeStart}" DataRangeEnd="{Binding SecondPpiRangeMax}"
+                                   ShowWindBarbs="{Binding SecondShowWindBarbs}" WindSpeedData="{Binding SecondPpiWindSpeedData}" WindDirectionData="{Binding SecondPpiWindDirectionData}"
+                                   WindGridCellSize="{Binding SecondPpiGridCellSize}" WindGridCellHeight="{Binding SecondPpiGridCellHeight}"
+                                   RangeMin="{Binding DisplayDistanceMin}" RangeMax="{Binding DisplayDistanceMax}"
+                                   ValueMin="{Binding SecondPpiValueMin, Mode=TwoWay}" ValueMax="{Binding SecondPpiValueMax, Mode=TwoWay}" />
+                <cg:WindScanGridControl x:Name="SecondPpiWindGrid" IsVisible="{Binding ShowSecondPpiGrid}"
+                                        SpeedData="{Binding SecondPpiWindDisplayData}" DirectionData="{Binding SecondPpiWindDirectionData}"
+                                        CellSize="{Binding SecondPpiGridCellSize}" CellHeight="{Binding SecondPpiGridCellHeight}"
+                                        ValueMin="{Binding SecondPpiValueMin}" ValueMax="{Binding SecondPpiValueMax}"
+                                        ShowDirectionArrows="False" PaletteName="Jet" XAxisTitle="X/m" YAxisTitle="Y/m" />
+                <TextBlock Text="{Binding SecondStatusMessage}" IsVisible="{Binding ShowSecondNoData}"
+                           HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="#777777" IsHitTestVisible="False" />
+              </Grid>
+            </Grid>
+            <TextBlock x:Name="SecondViewPlaceholder" Text="当前模式的第二画面尚未接入" IsVisible="{Binding ShowSecondUnavailable}"
+                       Foreground="#777777" HorizontalAlignment="Center" VerticalAlignment="Center" />
+          </Grid>
+        </Border>
+      </Grid>
+    </Grid>
+    <Border Grid.Row="3" Background="#F5F5F5" BorderBrush="#D5D5D5" BorderThickness="0,1,0,0" Padding="8,4">
+      <StackPanel Orientation="Horizontal" Spacing="18">
+        <TextBlock Text="{Binding SelectedMode, StringFormat='当前模式：{0}'}" />
+        <TextBlock Text="{Binding StatusMessage}" />
+      </StackPanel>
+    </Border>
+  </Grid>
+</Window>

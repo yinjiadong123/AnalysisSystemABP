@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <RootNamespace>AnalysisSystem.HttpApi</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Abp" Version="8.3.0" />
+    <PackageReference Include="Volo.Abp.AspNetCore.Mvc" Version="8.3.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\AnalysisSystem.Application.Contracts\AnalysisSystem.Application.Contracts.csproj" />
+    <ProjectReference Include="..\AnalysisSystem.Application\AnalysisSystem.Application.csproj" />
+    <ProjectReference Include="..\AlgorithmEx\AlgorithmEx.csproj" />
+  </ItemGroup>
+
+</Project>

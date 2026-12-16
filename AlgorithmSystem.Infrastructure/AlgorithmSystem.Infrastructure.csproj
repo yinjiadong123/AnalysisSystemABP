@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" Version="8.0.0" />
+    <PackageReference Include="Volo.Abp.Ddd.Domain" Version="8.3.0" />
+    <PackageReference Include="Volo.Abp.EntityFrameworkCore" Version="8.3.0" />
+    <!-- 人大金仓 V009R001 直连驱动（方案 C：基于 ADO.NET 的仓储） -->
+    <PackageReference Include="Kdbndp_V9" Version="10.0.1.1009" />
+    <!-- Dapper：半 ORM，配合 Kdbndp_V9 提供 Lambda 风格的参数化 SQL -->
+    <PackageReference Include="Dapper" Version="2.1.35" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\AlgorithmEx\AlgorithmEx.csproj" />
+    <ProjectReference Include="..\AnalysisSystem.Domain\AnalysisSystem.Domain.csproj" />
+    <ProjectReference Include="..\AnalysisSystem.EntityFrameworkCore\AnalysisSystem.EntityFrameworkCore.csproj" />
+  </ItemGroup>
+
+</Project>

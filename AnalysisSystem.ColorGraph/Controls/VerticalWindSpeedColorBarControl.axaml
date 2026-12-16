@@ -1,0 +1,13 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="AnalysisSystem.ColorGraph.Controls.VerticalWindSpeedColorBarControl">
+  <Grid>
+    <StackPanel x:Name="ItemsPanel" Margin="0,14,0,0" />
+    <TextBlock x:Name="UnitText"
+               HorizontalAlignment="Left"
+               VerticalAlignment="Top"
+               FontSize="10"
+               IsHitTestVisible="False"
+               Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}" />
+  </Grid>
+</UserControl>

@@ -1,0 +1,10 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:oxy="clr-namespace:OxyPlot.Avalonia;assembly=OxyPlot.AvaloniaCore"
+             x:Class="AnalysisSystem.ColorGraph.Controls.WindScanGridControl">
+  <!-- 不覆盖 DataContext（否则外部 SpeedData="{Binding WindSpeedData}" 绑定会失效）；
+       PlotView.Model 由控件构造函数用代码赋值 -->
+  <oxy:PlotView x:Name="Plot"
+                HorizontalAlignment="Stretch"
+                VerticalAlignment="Stretch" />
+</UserControl>

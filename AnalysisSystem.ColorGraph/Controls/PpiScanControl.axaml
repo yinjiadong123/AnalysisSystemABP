@@ -1,0 +1,42 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:oxy="clr-namespace:OxyPlot.Avalonia;assembly=OxyPlot.AvaloniaCore"
+             xmlns:controls="clr-namespace:AnalysisSystem.ColorGraph.Controls"
+             x:Name="Root"
+             x:Class="AnalysisSystem.ColorGraph.Controls.PpiScanControl">
+  <!-- 不覆盖 DataContext（否则外部 Data="{Binding PpiData}" 会失效）；
+       PlotView.Model 由控件构造函数/附加到视觉树时用代码赋值 -->
+  <Grid ColumnDefinitions="*,Auto,Auto">
+    <oxy:PlotView x:Name="Plot" Grid.Column="0"
+                  HorizontalAlignment="Stretch"
+                  VerticalAlignment="Stretch" />
+    <controls:WindBarbColorBarControl x:Name="BarbColorBar" Grid.Column="1"
+                                     Width="62" Margin="4,0,4,0"
+                                     VerticalAlignment="Stretch" Title="m/s"
+                                     BlockHeight="20" BlockWidth="10" IsVisible="False" />
+    <controls:VerticalColorBarControl x:Name="ProductColorBar" Grid.Column="2"
+                                      Width="82" Margin="0,0,2,0" VerticalAlignment="Stretch"
+                                      Minimum="{Binding #Root.ValueMin}" Maximum="{Binding #Root.ValueMax}"
+                                      PaletteName="{Binding #Root.PaletteName}" Title="m/s" />
+    <Grid Grid.Column="2" HorizontalAlignment="Right" MinWidth="42" Margin="0,0,2,0" ZIndex="2">
+      <Button x:Name="ColorMaximumButton" HorizontalAlignment="Right" VerticalAlignment="Top" MinWidth="32" MinHeight="22" Padding="4,1" FontSize="10" Background="White" Foreground="Black" BorderBrush="#808080" BorderThickness="1" Click="OnColorMaximumClick" ToolTip.Tip="单击修改色标上限" />
+      <Button x:Name="ColorMinimumButton" HorizontalAlignment="Right" VerticalAlignment="Bottom" MinWidth="32" MinHeight="22" Padding="4,1" FontSize="10" Background="White" Foreground="Black" BorderBrush="#808080" BorderThickness="1" Click="OnColorMinimumClick" ToolTip.Tip="单击修改色标下限" />
+    </Grid>
+    <Border x:Name="ColorLimitEditor" Grid.Column="0" Grid.ColumnSpan="3" IsVisible="False" Background="White" BorderBrush="Gray" BorderThickness="1" Padding="8" HorizontalAlignment="Center" VerticalAlignment="Center" ZIndex="10">
+      <StackPanel Spacing="6">
+        <TextBlock x:Name="ColorLimitPrompt" />
+        <TextBox x:Name="ColorLimitInput" Width="140" KeyDown="OnColorLimitKeyDown" />
+        <TextBlock x:Name="ColorLimitError" Foreground="Red" FontSize="11" />
+        <StackPanel Orientation="Horizontal" Spacing="6">
+          <Button x:Name="ColorLimitConfirm" Content="确定" Click="OnColorLimitConfirm" />
+          <Button Content="取消" Click="OnColorLimitCancel" />
+        </StackPanel>
+      </StackPanel>
+    </Border>
+    <Border x:Name="ScanInfoPanel" Grid.Column="0" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="8"
+            Padding="6,4" Background="#EFFFFFFF" BorderBrush="#606060" BorderThickness="1"
+            IsVisible="False" ZIndex="3">
+      <TextBlock Text="{Binding #Root.ScanInfo}" FontSize="11" Foreground="Black" />
+    </Border>
+  </Grid>
+</UserControl>

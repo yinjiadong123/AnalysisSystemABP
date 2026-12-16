@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <PlatformTarget>x86</PlatformTarget>
+    <RootNamespace>AnalysisSystem.Application.Tests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.8.0" />
+    <PackageReference Include="Avalonia.Headless.XUnit" Version="11.3.22" />
+    <PackageReference Include="xunit" Version="2.6.6" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.5.6" />
+    <PackageReference Include="FluentAssertions" Version="6.12.0" />
+    <PackageReference Include="Moq" Version="4.20.70" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="8.0.0" />
+    <PackageReference Include="coverlet.collector" Version="6.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\AlgorithmEx\dll\Wind.dll" Link="Dll\Wind.dll" CopyToOutputDirectory="PreserveNewest" Condition="$([MSBuild]::IsOSPlatform('Windows'))" />
+    <ProjectReference Include="..\AnalysisSystem.Winform\AnalysisSystem.Winform.csproj" />
+    <ProjectReference Include="..\AnalysisSystem.ColorGraph\AnalysisSystem.ColorGraph.csproj" />
+    <ProjectReference Include="..\AnalysisSystem.Application\AnalysisSystem.Application.csproj" />
+    <ProjectReference Include="..\AnalysisSystem.HttpApi\AnalysisSystem.HttpApi.csproj" />
+    <ProjectReference Include="..\AnalysisSystem.Application.Contracts\AnalysisSystem.Application.Contracts.csproj" />
+    <ProjectReference Include="..\AnalysisSystem.Domain\AnalysisSystem.Domain.csproj" />
+  </ItemGroup>
+
+</Project>

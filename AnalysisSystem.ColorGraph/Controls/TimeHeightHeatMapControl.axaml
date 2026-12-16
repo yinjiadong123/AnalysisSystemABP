@@ -1,0 +1,93 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:oxy="clr-namespace:OxyPlot.Avalonia;assembly=OxyPlot.AvaloniaCore"
+             xmlns:controls="clr-namespace:AnalysisSystem.ColorGraph.Controls"
+             x:Name="Root"
+             x:Class="AnalysisSystem.ColorGraph.Controls.TimeHeightHeatMapControl">
+  <!-- 不覆盖 DataContext（否则外部 Data="{Binding ...}" 绑定会失效）；
+       PlotView.Model 由控件构造函数/附加到视觉树时用代码赋值 -->
+  <!-- 列：伪彩主图 | 风羽色标 | 垂直廓线图 -->
+  <Grid ColumnDefinitions="3*,Auto,1*">
+    <!-- 左侧：伪彩图主图 -->
+    <Grid Grid.Column="0">
+      <oxy:PlotView x:Name="Plot"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch" />
+      <Grid x:Name="ColorLimitButtons" HorizontalAlignment="Right" MinWidth="42" Margin="0,0,2,24" ZIndex="2">
+        <Button x:Name="ColorMaximumButton" HorizontalAlignment="Right" VerticalAlignment="Top" Padding="4,1" MinWidth="32" MinHeight="22" FontSize="10" Background="White" Foreground="Black" BorderBrush="#808080" BorderThickness="1" Click="OnColorMaximumClick" ToolTip.Tip="单击修改色标上限" />
+        <Button x:Name="ColorMinimumButton" HorizontalAlignment="Right" VerticalAlignment="Bottom" Padding="4,1" MinWidth="32" MinHeight="22" FontSize="10" Background="White" Foreground="Black" BorderBrush="#808080" BorderThickness="1" Click="OnColorMinimumClick" ToolTip.Tip="单击修改色标下限" />
+      </Grid>
+      <!-- 色标顶部单位（右上方显示 m/s） -->
+      <TextBlock x:Name="UnitText"
+                 HorizontalAlignment="Right"
+                 VerticalAlignment="Top"
+                 Margin="0,2,48,0"
+                 FontSize="10"
+                 IsHitTestVisible="False"
+                 Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}" />
+    </Grid>
+
+    <!-- 中间：风羽分级色标（位于廓线图左侧） -->
+    <StackPanel Grid.Column="1" Orientation="Horizontal">
+      <controls:VerticalWindSpeedColorBarControl x:Name="VerticalWindColorBar"
+                                                 Width="42"
+                                                 Margin="4,0,4,0"
+                                                 VerticalAlignment="Stretch"
+                                                 Title="m/s"
+                                                 BlockHeight="9"
+                                                 BlockWidth="12"
+                                                 IsVisible="False" />
+      <controls:WindBarbColorBarControl x:Name="BarbColorBar"
+                                        Width="62"
+                                        Margin="4,0,4,0"
+                                        VerticalAlignment="Stretch"
+                                        Title="m/s"
+                                        BlockHeight="20"
+                                        BlockWidth="10" />
+    </StackPanel>
+
+    <!-- 右侧：垂直廓线图 -->
+    <oxy:PlotView x:Name="ProfilePlot"
+                  Grid.Column="2"
+                  HorizontalAlignment="Stretch"
+                  VerticalAlignment="Stretch" />
+    <Border x:Name="ColorLimitEditor" Grid.ColumnSpan="3" IsVisible="False" Background="White" BorderBrush="Gray" BorderThickness="1" Padding="8" HorizontalAlignment="Center" VerticalAlignment="Center" ZIndex="10">
+      <StackPanel Spacing="6">
+        <TextBlock x:Name="ColorLimitPrompt" />
+        <TextBox x:Name="ColorLimitInput" Width="140" KeyDown="OnColorLimitKeyDown" />
+        <TextBlock x:Name="ColorLimitError" Foreground="Red" FontSize="11" />
+        <StackPanel Orientation="Horizontal" Spacing="6">
+          <Button x:Name="ColorLimitConfirm" Content="确定" Click="OnColorLimitConfirm" />
+          <Button Content="取消" Click="OnColorLimitCancel" />
+        </StackPanel>
+      </StackPanel>
+    </Border>
+  </Grid>
+
+  <!-- 右键菜单（挂在 UserControl 上，覆盖整个控件区域） -->
+  <UserControl.ContextMenu>
+    <ContextMenu>
+      <MenuItem Header="默认视图" HotKey="Home"
+                InputGesture="Home"
+                Click="OnResetViewClick" />
+      <!-- ContextMenu 位于视觉树之外，需用 ElementName 显式指定绑定源 -->
+      <!-- <MenuItem Header="显示伪彩背景" 
+                ToggleType="CheckBox"
+                IsChecked="{Binding #Root.ShowHeatMap, Mode=TwoWay}" />
+      <MenuItem Header="显示风羽" 
+                ToggleType="CheckBox"
+                IsChecked="{Binding #Root.ShowWindBarbs, Mode=TwoWay}" /> -->
+      <Separator />
+      <MenuItem Header="拷贝截图" HotKey="F11"
+                InputGesture="F11"
+                Click="OnCopyScreenshotClick" />
+      <MenuItem Header="保存截图" HotKey="Ctrl+S"
+                InputGesture="Ctrl+S"
+                Click="OnSaveScreenshotClick" />
+      <Separator />
+      <MenuItem Header="帮助" HotKey="F1"
+                InputGesture="F1"
+                Click="OnHelpClick" />
+    </ContextMenu>
+  </UserControl.ContextMenu>
+</UserControl>

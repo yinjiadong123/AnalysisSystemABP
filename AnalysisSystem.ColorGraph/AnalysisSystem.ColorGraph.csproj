@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>AnalysisSystem.ColorGraph</RootNamespace>
+    <AssemblyName>AnalysisSystem.ColorGraph</AssemblyName>
+    <!-- 组件库：避免 Avalonia Designer 启动 Previewer -->
+    <AvaloniaDesignerPreviewDisabled>true</AvaloniaDesignerPreviewDisabled>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- 示例工程拷贝过来的参考代码：不参与本库编译，仅作调用方式参考
+         （依赖 CommunityToolkit.Mvvm / ViewModelBase，本库未引用） -->
+    <Compile Remove="Controls\MainWindowViewModel.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="11.3.22" />
+    <PackageReference Include="Avalonia.Desktop" Version="11.3.22" />
+    <PackageReference Include="Oxyplot.AvaloniaCore" Version="2.1.3" />
+    <PackageReference Include="OxyPlot.Core" Version="2.2.0" />
+  </ItemGroup>
+
+</Project>

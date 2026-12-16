@@ -1,0 +1,13 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:drawing="using:Avalonia.Controls"
+             x:Class="AnalysisSystem.Winform.Views.RadarCanvasControl">
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="*" />
+    </Grid.RowDefinitions>
+    <Border Background="#FF1E1E1E" BorderBrush="#FF444444" BorderThickness="1" ClipToBounds="True">
+      <Canvas x:Name="RootCanvas" />
+    </Border>
+  </Grid>
+</UserControl>

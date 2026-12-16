@@ -1,0 +1,8 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:AnalysisSystem.ColorGraph.Controls"
+             xmlns:oxy="clr-namespace:OxyPlot.Avalonia;assembly=OxyPlot.AvaloniaCore"
+             x:Class="AnalysisSystem.ColorGraph.Controls.HeatMapControl"
+             x:DataType="local:HeatMapControl">
+  <oxy:PlotView Model="{Binding Model}" />
+</UserControl>

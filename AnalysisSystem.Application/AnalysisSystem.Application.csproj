@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Abp" Version="8.3.0" />
+    <PackageReference Include="AutoMapper" Version="13.0.1" />
+    <PackageReference Include="Volo.Abp.AutoMapper" Version="8.3.0" />
+    <PackageReference Include="Volo.Abp.Ddd.Domain" Version="8.3.0" />
+    <!-- 人大金仓 V009R001 直连驱动（与 EF Core 模块保持一致版本） -->
+    <PackageReference Include="Kdbndp_V9" Version="10.0.1.1009" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\AlgorithmEx\AlgorithmEx.csproj" />
+    <ProjectReference Include="..\AlgorithmSystem.Infrastructure\AlgorithmSystem.Infrastructure.csproj" />
+    <ProjectReference Include="..\AnalysisSystem.Application.Contracts\AnalysisSystem.Application.Contracts.csproj" />
+    <ProjectReference Include="..\AnalysisSystem.Domain\AnalysisSystem.Domain.csproj" />
+    <ProjectReference Include="..\AnalysisSystem.EntityFrameworkCore\AnalysisSystem.EntityFrameworkCore.csproj" />
+    <ProjectReference Include="..\WindyDataStandardFormatLib\WindyDataStandardFormatLib.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Analysers\" />
+  </ItemGroup>
+
+</Project>

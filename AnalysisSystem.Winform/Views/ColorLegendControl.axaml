@@ -1,0 +1,11 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="AnalysisSystem.Winform.Views.ColorLegendControl"
+             Width="40">
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="*" />
+    </Grid.RowDefinitions>
+    <Rectangle x:Name="GradientRect" Stretch="Fill" />
+  </Grid>
+</UserControl>

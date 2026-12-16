@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Volo.Abp.EntityFrameworkCore" Version="8.3.0" />
+    <PackageReference Include="Volo.Abp.EntityFrameworkCore.MySQL" Version="8.3.0" />
+    <!--
+      人大金仓（KingbaseES V009R001）走"方案 C：直连仓储"。
+      背景：官方 V009 EF Core 8 方言包未发布；NuGet 上 Kdbndp.EntityFrameworkCore.KingbaseES_V9
+      最新 10.0.x 系列只支持 EF Core 10，与本项目 EF Core 8 不兼容。
+      因此 Kingbase 链路改走 Kdbndp_V9 ADO.NET 驱动（10.0.x 系列，兼容 PG/Oracle/MySQL/SqlServer 模式），
+      通过 KingbaseDirectRepository 直连；EF Core DbContext 仍然保留，仅服务于 MySQL 链路。
+    -->
+    <PackageReference Include="Kdbndp_V9" Version="10.0.1.1009" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\AnalysisSystem.Domain\AnalysisSystem.Domain.csproj" />
+  </ItemGroup>
+
+</Project>
